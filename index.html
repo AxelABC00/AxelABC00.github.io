@@ -1,18 +1,123 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-tr="Durdanın Tarlaları" data-en="Durdan's Fields">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Durdanın Tarlaları</title>
+<meta name="description" content="Durdan Nine'nin tarlalarını devral, robotlarla büyüt, Ay'da koloni kur. A cozy farm game with robots, bubble baths and a moon colony.">
+<meta property="og:title" content="Durdanın Tarlaları">
+<meta property="og:image" content="https://axelabc00.github.io/assets/og.jpg">
+<meta name="theme-color" content="#8fc6d8">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/dil.js"></script>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 680px; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; color: #22342A; background: #E5EBDC; }
-  h1 { font-size: 1.8rem; margin-bottom: .2rem; }
-  a { color: #3E8A5B; }
+@font-face{font-family:Bricolage;src:url(assets/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Outfit;src:url(assets/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--gok:#8fc6d8;--gok2:#d9ecdf;--cimen:#7db648;--cimen2:#5f9a37;--koyu:#1f3a2c;--metin:#2c4336;--yesil:#2f7d50;--toprak:#7a4a2b;--toprak2:#63391f;--krem:#fff8e6;--gece:#0b1030}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 1.125rem/1.6 Outfit,system-ui,sans-serif;color:var(--metin);background:var(--krem)}
+html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none!important}
+h1,h2{font-family:Bricolage,Outfit,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--koyu);margin:0;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,3.6rem)}p{margin:0;max-width:34em;text-wrap:pretty}a{color:var(--yesil)}
+:focus-visible{outline:3px solid #ffb400;outline-offset:3px;border-radius:6px}
+.ust{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:flex-end;gap:.35rem;padding:16px clamp(16px,4vw,48px)}
+.ust button{font:600 .95rem Outfit;min-width:44px;min-height:44px;border:0;border-radius:12px;background:#ffffff80;color:var(--koyu);cursor:pointer}.ust button[aria-pressed=true]{background:var(--koyu);color:#fff}
+/* gökyüzü */
+.gok{position:relative;overflow:hidden;background:linear-gradient(var(--gok),var(--gok2) 62%);padding:64px 20px 0;text-align:center}
+.gok h1,.gok .soz,.yakinda{position:relative;z-index:1}.gok h1 img{display:block;width:min(640px,88vw);height:auto;margin:0 auto}
+.gok .soz{font:600 clamp(1.15rem,2.6vw,1.5rem)/1.35 Bricolage;color:var(--koyu);margin:14px auto 0;max-width:27em}
+.yakinda{display:inline-block;margin-top:18px;padding:.5rem 1.1rem;border-radius:99px;background:var(--yesil);color:#fff;font-weight:600}
+.bulut{position:absolute;width:220px;height:70px;background:radial-gradient(circle at 30% 60%,#fff 32px,transparent 33px),radial-gradient(circle at 52% 42%,#fff 40px,transparent 41px),radial-gradient(circle at 74% 62%,#fff 28px,transparent 29px),linear-gradient(#fff,#fff) 50% 100%/62% 30px no-repeat;opacity:.75;animation:suz 70s linear infinite}
+.bulut:nth-of-type(2){top:180px;animation-duration:110s;animation-delay:-60s;scale:.7}.bulut:first-of-type{top:90px;animation-delay:-20s}
+@keyframes suz{from{left:-240px}to{left:100%}}
+/* tarla */
+.ova{position:relative;margin:34px -20px 0;padding:58px 0 46px}
+.ova::before{content:"";position:absolute;inset:26px -10% 0;background:linear-gradient(var(--cimen),var(--cimen2));border-radius:50% 50% 0 0/70px 70px 0 0}
+.tarla{position:relative;perspective:900px;width:min(880px,94vw);margin:0 auto}
+.izgara{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;padding:10px;background:var(--toprak2);border:9px solid #b57b47;border-radius:14px;box-shadow:0 12px 0 #7d4f29,0 26px 30px #27401c66;transform:rotateX(32deg);transform-style:preserve-3d;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.kare{position:relative;aspect-ratio:1;border-radius:6px;background:#a77a50;transition:background .25s;transform-style:preserve-3d}
+.kare[data-a="1"],.kare[data-a="2"],.kare[data-a="3"]{background:repeating-linear-gradient(90deg,var(--toprak) 0 14%,#8d5835 14% 25%)}
+.kare svg{position:absolute;left:4%;bottom:12%;width:92%;height:auto;overflow:visible;transform-origin:50% 100%;transform:rotateX(-32deg) scale(0);transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.kare[data-a="2"] .f,.kare[data-a="3"] .o{transform:rotateX(-32deg) scale(1)}
+.robot{position:absolute;z-index:2;width:9%;left:0;top:0;pointer-events:none;opacity:0;transition:left .55s ease-in-out,top .55s ease-in-out,opacity .4s}
+.robot.var{opacity:1}
+.kasa{position:relative;margin:30px auto 0;padding:0 20px;font-weight:600;color:#fff;font-size:1.15rem;min-height:3.4em;max-width:none}
+.kasa b{font:800 1.6rem Bricolage}
+/* bölümler */
+.bolum{padding:clamp(72px,11vw,140px) clamp(20px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,7vw,110px);align-items:center;max-width:1240px;margin:0 auto}
+.bolum.ters .tel{order:-1}.bolum p{margin-top:1.1rem;font-size:1.2rem}
+.tel{justify-self:center;width:min(330px,76vw)}.tel img{display:block;width:100%;height:auto;aspect-ratio:620/1359;border-radius:38px;border:7px solid #fff;box-shadow:0 24px 50px #1f3a2c33;background:#d9ecdf}
+.pembe{background:#ffdfe0}.pembe h2{color:#8c2438}.pembe p{color:#5d2f39}
+.gece{background:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 32% 64%,#fff,transparent),radial-gradient(1px 1px at 58% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 71% 78%,#fff,transparent),radial-gradient(1px 1px at 86% 38%,#fff,transparent),radial-gradient(1px 1px at 45% 88%,#fff,transparent),var(--gece)}
+.gece h2{color:#fff}.gece p{color:#ccd6f5}.gece .tel img{border-color:#aab4d8;box-shadow:0 0 80px #5b7cff55}
+footer{background:var(--koyu);color:#dfe9dd;padding:56px clamp(20px,6vw,80px)}footer>div{max-width:1080px;margin:0 auto;display:grid;gap:26px}
+footer a{color:#fff}.oyunlar{display:flex;flex-wrap:wrap;gap:14px 34px;font:700 1.35rem Bricolage}.kucuk{font-size:1rem}
+@media(max-width:760px){.bolum{grid-template-columns:1fr;text-align:left}.bolum.ters .tel{order:0}.gok{padding-top:76px}.izgara{grid-template-columns:repeat(6,1fr);gap:3px;padding:7px;border-width:7px}.kare:nth-child(n+25){display:none}.robot{width:14%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.bulut{left:12%}.bulut:nth-of-type(2){left:68%}}
 </style>
 </head>
 <body>
-<h1>Durdanın Tarlaları</h1>
-<p>Durdan Nine'nin tarlalarını devral, robotlarla büyüt, Ay'da koloni kur.</p>
-<p><a href="gizlilik.html">Gizlilik Politikası / Privacy Policy</a></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="filiz" viewBox="0 0 60 60"><path d="M30 58V30" stroke="#4e8f2f" stroke-width="5" stroke-linecap="round"/><path d="M30 36C14 36 9 24 9 16c14 0 21 8 21 20Z" fill="#7cc344"/><path d="M30 32c0-14 8-20 21-20 0 12-7 20-21 20Z" fill="#94d957"/></symbol>
+<symbol id="domates" viewBox="0 0 60 70"><path d="M30 68V16" stroke="#3f7d2a" stroke-width="5" stroke-linecap="round"/><path d="M30 26C12 28 7 16 6 8c14-1 23 5 24 18Zm0-4C32 8 42 3 54 4c0 12-8 20-24 18Z" fill="#5fae37"/><circle cx="17" cy="42" r="12" fill="#e23b2e"/><circle cx="43" cy="48" r="13" fill="#ee4a37"/><circle cx="13" cy="38" r="3.4" fill="#ff9d86"/><circle cx="38" cy="43" r="3.6" fill="#ffa892"/></symbol>
+<symbol id="kabak" viewBox="0 0 60 60"><path d="M30 24c-1-8 2-13 8-15" stroke="#4e7d2c" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="40" rx="14" ry="16" fill="#e87a1d"/><ellipse cx="43" cy="40" rx="14" ry="16" fill="#e87a1d"/><ellipse cx="30" cy="40" rx="14" ry="18" fill="#ff9a35"/><path d="M24 29c-3 6-3 14 0 20" stroke="#ffc27a" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="basak" viewBox="0 0 60 70"><g stroke="#c98d1e" stroke-width="4" stroke-linecap="round"><path d="M30 68V24M16 68c0-16-2-26-6-36M44 68c0-16 2-26 6-36"/></g><g fill="#f5c33b"><path d="M30 2c9 8 9 22 0 30-9-8-9-22 0-30Z"/><path d="M8 12c9 5 12 17 5 26-9-5-12-17-5-26ZM52 12c-9 5-12 17-5 26 9-5 12-17 5-26Z"/></g></symbol>
+</defs></svg>
+
+<nav class="ust" aria-label="Dil / Language"><button type="button" data-dil="tr" aria-label="Türkçe">TR</button><button type="button" data-dil="en" aria-label="English">EN</button></nav>
+
+<header class="gok">
+  <div class="bulut" aria-hidden="true"></div><div class="bulut" aria-hidden="true"></div>
+  <h1><img src="assets/logo.webp" width="1105" height="449" alt="Durdanın Tarlaları"></h1>
+  <p class="soz"><span lang="tr">Durdan Nine'nin beli artık tutmuyor. Tarlaları sana emanet.</span><span lang="en">Granny Durdan's back has given up. Her fields are yours now.</span></p>
+  <span class="yakinda"><span lang="tr">iPhone'a geliyor</span><span lang="en">Coming to iPhone</span></span>
+  <div class="ova">
+    <div class="tarla"><div class="izgara" id="izgara" aria-hidden="true"></div>
+      <svg class="robot" id="robot" viewBox="0 0 60 78" aria-hidden="true"><ellipse cx="30" cy="74" rx="20" ry="4" fill="#0003"/><rect x="17" y="60" width="9" height="13" rx="3" fill="#5b6470"/><rect x="34" y="60" width="9" height="13" rx="3" fill="#5b6470"/><rect x="12" y="38" width="36" height="25" rx="9" fill="#f7f3ea"/><rect x="19" y="44" width="22" height="11" rx="4" fill="#b57b47"/><rect x="13" y="15" width="34" height="25" rx="10" fill="#fffdf6"/><rect x="18" y="21" width="24" height="13" rx="6" fill="#20333a"/><circle cx="25" cy="27" r="2.8" fill="#7be0ff"/><circle cx="35" cy="27" r="2.8" fill="#7be0ff"/><ellipse cx="30" cy="16" rx="25" ry="5" fill="#e8b84a"/><path d="M17 15c0-16 26-16 26 0Z" fill="#f4cb63"/></svg>
+    </div>
+    <p class="kasa" id="kasa"><span id="ipucu"><span lang="tr">Parmağını tarlada gezdir: çapala, ek, topla.</span><span lang="en">Run your finger over the field: hoe, plant, pick.</span></span><span id="say" hidden><b id="n">0</b> <span lang="tr">altın kazandın.</span><span lang="en">coins earned.</span> <span id="r" hidden><span lang="tr">Çapacı Zafer de işe koyuldu, sen çayını iç.</span><span lang="en">Zafer the robot has joined in. Go and drink your tea.</span></span></span></p>
+  </div>
+</header>
+
+<main>
+  <section class="bolum">
+    <div><h2><span lang="tr">İşi robotlar yapsın</span><span lang="en">Let the robots work</span></h2>
+    <p lang="tr">Zafer çapalar, Ekici Ali eker, Sucu Nazan sular, Hasatçı Hüsniye toplar ve satar. Her birinin huyu var: kimi çalışkan, kimi tembel, kimi huysuz.</p><p lang="tr">Yorulunca Robot Atölyesi'nde bakımlarını yaparsın. Sen yokken de çalışırlar.</p>
+    <p lang="en">Zafer hoes, Ali plants, Nazan waters, Hüsniye picks and sells. Each has a temper: some are hard-working, some lazy, some grumpy.</p><p lang="en">When they tire, you service them in the Robot Workshop. They keep working while you are away.</p></div>
+    <div class="tel"><img data-src="robotlar" data-tr="Robotlar tarlada çalışıyor" data-en="Robots working in the field" src="assets/robotlar-tr.webp" alt="" width="620" height="1359" loading="lazy"></div>
+  </section>
+  <div class="pembe"><section class="bolum ters">
+    <div><h2><span lang="tr">İneğin çamura mı bulandı?</span><span lang="en">Is your cow covered in mud?</span></h2>
+    <p lang="tr">Leğene sok, süngerle ovala, hortumla durula. Göbeğini ovalarsan kıkırdar. Burnuna köpük kaçarsa hapşırır.</p><p lang="tr">Arada UFO gelir, ineklere göz diker. Dört kez dokun, kaçar.</p>
+    <p lang="en">Put her in the tub, scrub with the sponge, rinse with the hose. Rub her belly and she giggles. Get foam up her nose and she sneezes.</p><p lang="en">Now and then a UFO comes for the cows. Tap it four times and it flees.</p></div>
+    <div class="tel"><img data-src="inek" data-tr="Leğende yıkanan inek hapşırıyor" data-en="A cow sneezing in the bath tub" src="assets/inek-tr.webp" alt="" width="620" height="1359" loading="lazy"></div>
+  </section></div>
+  <div class="gece"><section class="bolum">
+    <div><h2><span lang="tr">Sonra roketle Ay'a</span><span lang="en">Then take the rocket to the Moon</span></h2>
+    <p lang="tr">Buğdayla başlarsın, Rize çayına ve Giresun fındığına uzanırsın. Roket hazır olunca aynı robotlarla Ay'da buz kırar, orada da tarla kurarsın.</p>
+    <p lang="en">You start with wheat and work your way to Rize tea and Giresun hazelnuts. When the rocket is ready, the same robots break ice on the Moon and farm there too.</p></div>
+    <div class="tel"><img data-src="ay" data-tr="Ay'daki çiftlik ve ufukta Dünya" data-en="A farm on the Moon with Earth on the horizon" src="assets/ay-tr.webp" alt="" width="620" height="1359" loading="lazy"></div>
+  </section></div>
+</main>
+<footer><div>
+  <p><span lang="tr">Öteki oyunlarım</span><span lang="en">My other games</span></p>
+  <div class="oyunlar"><a href="https://axelabc00.github.io/out-of-pixels/">Out of Pixels</a><a href="https://axelabc00.github.io/taskule-site/">TAŞKULE</a></div>
+  <p class="kucuk"><a href="gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · <a href="mailto:cetinkayaalperenberkee@gmail.com"><span lang="tr">Destek ve iletişim</span><span lang="en">Support and contact</span></a> · <a href="https://github.com/AxelABC00">Alperen Berke Çetinkaya</a></p>
+</div></footer>
+<script>
+(()=>{
+const g=document.getElementById('izgara'),rb=document.getElementById('robot'),urun=['domates','kabak','basak'],az=matchMedia('(prefers-reduced-motion:reduce)').matches;let para=0,tut=false,son=null,robot=0;
+for(let i=0;i<36;i++){const k=document.createElement('div');k.className='kare';k.dataset.a=[0,1,2,3,3,2,1,0,1][(i*5+(i/9|0)*2)%9];
+  k.innerHTML='<svg class="f" viewBox="0 0 60 60"><use href="#filiz"/></svg><svg class="o" viewBox="0 0 60 70"><use href="#'+urun[(i+(i/9|0))%3]+'"/></svg>';g.append(k)}
+function isle(k){const a=+k.dataset.a;k.dataset.a=a===3?1:a+1;if(a===3){para+=5;document.getElementById('ipucu').hidden=true;document.getElementById('say').hidden=false;document.getElementById('n').textContent=para;if(para>=60&&!robot)basla()}}
+function dokun(e){const k=document.elementFromPoint(e.clientX,e.clientY)?.closest('.kare');if(k&&k!==son){son=k;isle(k)}if(!k)son=null}
+g.addEventListener('pointerdown',e=>{tut=true;son=null;dokun(e)});g.addEventListener('pointermove',e=>{if(tut||e.pointerType==='mouse')dokun(e)});
+addEventListener('pointerup',()=>{tut=false;son=null});g.addEventListener('pointerleave',()=>{son=null});
+function basla(){robot=1;document.getElementById('r').hidden=false;rb.classList.add('var');let i=0;const adim=()=>{const ks=[...g.children].filter(k=>k.offsetParent),k=ks[i++%ks.length],b=k.getBoundingClientRect(),t=g.parentNode.getBoundingClientRect(),w=rb.getBoundingClientRect();
+  rb.style.left=(b.left-t.left+b.width/2-w.width/2)+'px';rb.style.top=(b.top-t.top+b.height*.8-w.height)+'px';if(!document.hidden)setTimeout(()=>isle(k),az?0:520)};adim();setInterval(adim,az?2600:900)}
+})();
+</script>
 </body>
 </html>
